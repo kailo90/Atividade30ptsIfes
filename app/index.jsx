@@ -1,10 +1,10 @@
 // 📌 Importações necessárias
 import { auth } from '@/src/config/firebaseConfig';
+import { router } from 'expo-router';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useState } from 'react';
 import { Image, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
 import { Button, Snackbar, Text, TextInput } from 'react-native-paper';
-
 export default function LoginScreen({ navigation }) {
   // 📌 QUESTÃO 5 - Estados do componente
   // Estados são variáveis especiais do React que, 
@@ -30,7 +30,7 @@ const [mensagemErro, setMensagemErro] = useState('')
       
       // Se chegou aqui, o login foi bem-sucedido!// O Firebase automaticamente atualiza o estado de autenticação
       console.log('Login realizado com sucesso!');
-      
+        router.replace('home')
     } catch (error) {
       // Se algo deu errado (email inválido, senha errada, etc.)
       console.error('Erro no login:', error.message);
